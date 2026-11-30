@@ -57,6 +57,10 @@ for (const file of pages) {
 }
 
 const home = read('index.html');
+assert.match(home, /<meta name="twitter:image" content="https:\/\/novatec\.com\.py\/img\/novatec-principal\.svg">/, 'Homepage social image missing');
+assert.match(home, /<meta name="twitter:description"/, 'Homepage social description missing');
+assert.match(home, /<nav class="nv-links"[\s\S]*?href="web-para-constructoras\.html"/, 'Construction services missing from desktop navigation');
+
 const contact = read('contacto.html');
 const quote = read('js/cotizador.js');
 const businessWeb = read('desarrollo-web-empresas.html');
