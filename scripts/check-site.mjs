@@ -142,4 +142,8 @@ assert.ok(!sitemap.includes('hardware.html'), 'Sitemap includes retired physical
 assert.match(retired, /name="robots" content="noindex/, 'Retired URL must be noindex');
 assert.match(retired, /http-equiv="refresh"/, 'Retired URL should redirect to current software service');
 
+assert.match(home, /¿Hacen páginas web para constructoras y estudios de arquitectura\?/, 'Construction FAQ missing on homepage');
+assert.match(home, /Conocé nuestras páginas web para constructoras en Paraguay/, 'Construction case-study contextual link missing');
+assert.match(sitemap, /<loc>https:\/\/novatec\.com\.py\/<\/loc>\s*<lastmod>2026-12-07<\/lastmod>/, 'Homepage sitemap modification date not updated');
+
 console.log('All NovaTec static checks passed.');
