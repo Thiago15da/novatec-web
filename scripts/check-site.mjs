@@ -125,7 +125,7 @@ assert.equal((projectsPage.match(/class="project-thumbnail/g) || []).length, 5, 
 assert.match(projectsPage, /class="project-thumbnail gmi-real-thumbnail"/, 'GMI image card missing in portfolio');
 assert.match(projectsPage, /gmiurisconsulting\.com/, 'GMI live site link missing in portfolio');
 assert.ok(!/>Vola<\/p>/.test(projectsPage), 'Missing project screenshot still referenced');
-assert.match(projectsPage, /img\/portfolio\/gmi-uris\.png/, 'Correct GMI website screenshot missing');
+assert.match(projectsPage, /img\/portfolio\/gmi-uris-preview\.webp/, 'Correct GMI website screenshot missing');
 assert.ok(existsSync('img/portfolio/gmi-uris.png'), 'GMI screenshot file is missing');
 assert.ok(!/gmi-uris\.png/.test(businessWeb), 'Business carousel has mismatched GMI screenshot');
 assert.match(projectsPage, /data-filter="construccion"/, 'Construction filter missing');
