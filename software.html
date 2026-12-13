@@ -82,13 +82,15 @@
   <!-- Tailwind CSS CDN (synchronous — processes DOM classes at load time) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { brand: '#00f2ff', card: '#111111', surface: '#0a0a0a' },
-          fontFamily: { sans: ['Inter', 'sans-serif'] }
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: { brand: '#00f2ff', card: '#111111', surface: '#0a0a0a' },
+            fontFamily: { sans: ['Inter', 'sans-serif'] }
+          }
         }
-      }
+      };
     }
   </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -97,11 +99,13 @@
   <link rel="preload" as="image" href="img/novatec-horizontal.svg">
   <link rel="stylesheet" href="css/brand-refresh.css?v=20261104">
   <link rel="stylesheet" href="css/corporate-v2.css?v=20261124-light">
-  <link rel="stylesheet" href="css/cinematic-inner.css?v=20261124-light">
+  <link rel="stylesheet" href="css/cinematic-inner.css?v=20261212-software">
   <link rel="stylesheet" href="css/analytics.css">
+  <link rel="stylesheet" href="css/software-experience.css?v=20261212-crm-product-2">
   <script src="js/analytics.js" defer></script>
 </head>
-<body class="bg-black text-white font-sans antialiased nv-tailwind cinema-inner">
+<body class="bg-black text-white font-sans antialiased nv-tailwind cinema-inner software-page" data-native-scroll>
+  <a href="#main-content" class="software-skip">Saltar al contenido</a>
 
   <!-- NAV -->
   <nav aria-label="Navegación principal" class="fixed top-0 inset-x-0 z-50 h-12 flex items-center border-b border-white/[0.06] bg-black/85 backdrop-blur-xl">
@@ -133,23 +137,35 @@
     </div>
   </div>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
 
   <!-- PAGE HEADER -->
-  <section class="pt-32 pb-20 border-b border-white/[0.06]">
-    <div class="max-w-[1200px] mx-auto px-6">
-      <nav aria-label="Breadcrumb" class="text-[12px] text-[#444] mb-8 flex items-center gap-2">
-        <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
-        <span>/</span><span>Software</span>
-      </nav>
-      <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-[#444] mb-6">NovaTec Sistemas · Asunción, Paraguay</p>
-      <h1 class="font-black tracking-[-0.03em] leading-[0.95] headline-gradient mb-6 will-fade"
-          style="font-size: clamp(44px, 6vw, 72px);">
-        Desarrollo de software<br>a medida en Paraguay
-      </h1>
-      <p class="text-[#666] text-[15px] max-w-[500px] leading-[1.65] will-fade">
-        Si tu equipo trabaja entre planillas, mensajes y aplicaciones desconectadas, desarrollamos un sistema para centralizar clientes, proyectos y tareas. Desde Asunción trabajamos con empresas de todo Paraguay.
-      </p>
+  <section class="software-hero" aria-labelledby="software-title">
+    <nav class="software-trail" aria-label="Ruta de navegación">
+      <a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Software</span>
+    </nav>
+    <div class="software-hero-grid">
+      <div class="software-intro">
+        <p class="software-location">NovaTec Sistemas · Asunción, Paraguay</p>
+        <h1 id="software-title"><span>Desarrollo de</span> <span>software a medida</span> <span class="software-title-place">en Paraguay</span></h1>
+        <p class="software-lead">Si tu equipo trabaja entre planillas, mensajes y aplicaciones desconectadas, creamos un sistema que reúne clientes, proyectos y tareas en un solo lugar.</p>
+        <div class="software-actions">
+          <a class="software-action software-action-primary" href="demos/crm/index.html" data-crm-open>Probar el CRM</a>
+          <a class="software-action software-action-secondary" href="contacto.html?servicio=software">Solicitar una propuesta</a>
+        </div>
+      </div>
+
+      <div class="software-product">
+        <a class="software-product-frame" href="demos/crm/index.html" data-crm-open aria-label="Abrir el CRM interactivo de NovaTec">
+          <div class="software-product-bar">
+            <span class="software-product-name">CRM comercial y operativo</span>
+            <span class="software-product-data">Datos ficticios</span>
+          </div>
+          <img src="img/crm-demo.jpg?v=20261212-2" alt="Vista del panel con actividad comercial, oportunidades y operaciones."
+               width="1350" height="810" fetchpriority="high">
+          <span class="software-product-play">Abrir la demo interactiva</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -158,6 +174,38 @@
     <div class="max-w-[1200px] mx-auto px-6">
       <h2 class="text-[28px] md:text-[36px] font-black tracking-tight mb-8 will-fade">Sistemas que podemos desarrollar</h2>
       <div class="grid md:grid-cols-3 gap-3">
+
+        <div class="border border-white/[0.06] bg-[#111] rounded-2xl p-7 hover:border-white/[0.12] transition-all duration-200 will-fade">
+          <div class="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center mb-6">
+            <i class="fas fa-cogs text-[#555] text-[12px]"></i>
+          </div>
+          <h3 class="text-[16px] font-semibold mb-2.5 tracking-tight">Sistemas a medida</h3>
+          <p class="text-[#555] text-[13px] leading-[1.65]">CRM para organizar consultas y oportunidades, sistemas de seguimiento de proyectos y herramientas internas para registrar y aprobar tareas.</p>
+        </div>
+
+        <div class="border border-white/[0.06] bg-[#111] rounded-2xl p-7 hover:border-white/[0.12] transition-all duration-200 will-fade">
+          <div class="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center mb-6">
+            <i class="fas fa-window-maximize text-[#555] text-[12px]"></i>
+          </div>
+          <h3 class="text-[16px] font-semibold mb-2.5 tracking-tight">Aplicaciones web</h3>
+          <p class="text-[#555] text-[13px] leading-[1.65]">Portales para clientes, paneles para revisar indicadores y flujos de trabajo con permisos según el rol de cada persona.</p>
+        </div>
+
+        <div class="border border-white/[0.06] bg-[#111] rounded-2xl p-7 hover:border-white/[0.12] transition-all duration-200 will-fade">
+          <div class="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center mb-6">
+            <i class="fas fa-code-branch text-[#555] text-[12px]"></i>
+          </div>
+          <h3 class="text-[16px] font-semibold mb-2.5 tracking-tight">APIs e integraciones</h3>
+          <p class="text-[#555] text-[13px] leading-[1.65]">Conectamos herramientas mediante APIs y automatizamos tareas como copiar registros, consolidar reportes o enviar avisos.</p>
+        </div>
+
+        <div class="border border-white/[0.06] bg-[#111] rounded-2xl p-7 hover:border-white/[0.12] transition-all duration-200 will-fade">
+          <div class="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center mb-6">
+            <i class="fas fa-mobile-alt text-[#555] text-[12px]"></i>
+          </div>
+          <h3 class="text-[16px] font-semibold mb-2.5 tracking-tight">Apps móviles</h3>
+          <p class="text-[#555] text-[13px] leading-[1.65]">iOS y Android. Notificaciones push, modo offline, integraciones de terceros.</p>
+        </div>
 
         <div class="border border-white/[0.06] bg-[#111] rounded-2xl p-7 hover:border-white/[0.12] transition-all duration-200 will-fade">
           <div class="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center mb-6">
@@ -173,38 +221,6 @@
           </div>
           <h3 class="text-[16px] font-semibold mb-2.5 tracking-tight">E-commerce</h3>
           <p class="text-[#555] text-[13px] leading-[1.65]">Tiendas con catálogo, pagos integrados y panel de administración propio.</p>
-        </div>
-
-        <div class="border border-white/[0.06] bg-[#111] rounded-2xl p-7 hover:border-white/[0.12] transition-all duration-200 will-fade">
-          <div class="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center mb-6">
-            <i class="fas fa-window-maximize text-[#555] text-[12px]"></i>
-          </div>
-          <h3 class="text-[16px] font-semibold mb-2.5 tracking-tight">Aplicaciones web</h3>
-          <p class="text-[#555] text-[13px] leading-[1.65]">Portales para clientes, paneles para revisar indicadores y flujos de trabajo con permisos según el rol de cada persona.</p>
-        </div>
-
-        <div class="border border-white/[0.06] bg-[#111] rounded-2xl p-7 hover:border-white/[0.12] transition-all duration-200 will-fade">
-          <div class="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center mb-6">
-            <i class="fas fa-mobile-alt text-[#555] text-[12px]"></i>
-          </div>
-          <h3 class="text-[16px] font-semibold mb-2.5 tracking-tight">Apps móviles</h3>
-          <p class="text-[#555] text-[13px] leading-[1.65]">iOS y Android. Notificaciones push, modo offline, integraciones de terceros.</p>
-        </div>
-
-        <div class="border border-white/[0.06] bg-[#111] rounded-2xl p-7 hover:border-white/[0.12] transition-all duration-200 will-fade">
-          <div class="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center mb-6">
-            <i class="fas fa-cogs text-[#555] text-[12px]"></i>
-          </div>
-          <h3 class="text-[16px] font-semibold mb-2.5 tracking-tight">Sistemas a medida</h3>
-          <p class="text-[#555] text-[13px] leading-[1.65]">CRM para organizar consultas y oportunidades, sistemas de seguimiento de proyectos y herramientas internas para registrar y aprobar tareas.</p>
-        </div>
-
-        <div class="border border-white/[0.06] bg-[#111] rounded-2xl p-7 hover:border-white/[0.12] transition-all duration-200 will-fade">
-          <div class="w-8 h-8 rounded-lg border border-white/[0.08] flex items-center justify-center mb-6">
-            <i class="fas fa-code-branch text-[#555] text-[12px]"></i>
-          </div>
-          <h3 class="text-[16px] font-semibold mb-2.5 tracking-tight">APIs e integraciones</h3>
-          <p class="text-[#555] text-[13px] leading-[1.65]">Conectamos herramientas mediante APIs y automatizamos tareas como copiar registros, consolidar reportes o enviar avisos.</p>
         </div>
 
       </div>
@@ -318,11 +334,13 @@
     </div>
   </section>
 
-  <section class="py-20 border-t border-white/[0.06]" aria-labelledby="software-demo">
-    <div class="max-w-[1200px] mx-auto px-6">
-      <h2 id="software-demo" class="text-[28px] md:text-[36px] font-black tracking-tight mb-5">Probá un CRM y centro de operaciones</h2>
-      <p class="text-[#aaa] text-[14px] leading-[1.85] max-w-[720px] mb-5">En la demo de Helitáctica podés abrir una consulta, cambiar su etapa y ver cómo se actualiza el panel de seguimiento. También podés registrar un operativo y consultar su bitácora. La demostración usa datos ficticios y simula los envíos de mensajes.</p>
-      <a href="demos/helitactica/index.html" class="text-[#00f2ff] text-[14px] font-semibold underline underline-offset-4">Abrir la demo de desarrollo de software</a>
+  <section class="software-demo-invitation" aria-labelledby="software-demo">
+    <div class="software-invitation-inner">
+      <div>
+        <h2 id="software-demo">Explorá el CRM en funcionamiento</h2>
+        <p>Recorré la bandeja de consultas, el embudo comercial y el panel operativo con datos de ejemplo.</p>
+      </div>
+      <a class="software-action software-invitation-action" href="demos/crm/index.html" data-crm-open>Probar el CRM</a>
     </div>
   </section>
 
@@ -387,7 +405,22 @@
     </div>
   </footer>
 
+  <dialog class="crm-workspace" id="crm-workspace" aria-labelledby="crm-workspace-title" hidden>
+    <header class="crm-workspace-top">
+      <div class="crm-workspace-brand">
+        <img src="img/novatec-isotipo.svg" alt="" width="28" height="28">
+        <h2 id="crm-workspace-title">CRM de demostración</h2>
+      </div>
+      <form method="dialog">
+        <button class="crm-workspace-close" type="submit" autofocus>Cerrar</button>
+      </form>
+    </header>
+    <iframe class="crm-workspace-frame" title="CRM comercial y operativo"
+            sandbox="allow-scripts allow-forms allow-downloads allow-modals"></iframe>
+  </dialog>
+
   <script src="js/main.js" defer></script>
   <script src="js/cinematic.js" defer></script>
+  <script src="js/software-demo.js?v=20261212-crm-product-2" defer></script>
 </body>
 </html>
