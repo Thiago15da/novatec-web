@@ -2,7 +2,7 @@
 html { scroll-padding-top: 90px; }
 body.cinema-inner { background: #fff !important; }
 .cinema-inner .brand-wordmark { max-width: 100%; }
-.cinema-inner.nv-tailwind main > section:first-of-type {
+.cinema-inner.nv-tailwind main > section:first-of-type:where(:not(.software-hero)) {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -11,7 +11,7 @@ body.cinema-inner { background: #fff !important; }
   background: linear-gradient(120deg, #fff 30%, #edf4ff) !important;
   border-color: #e4ebf6 !important;
 }
-.cinema-inner.nv-tailwind main > section:first-of-type::after {
+.cinema-inner.nv-tailwind main > section:first-of-type:where(:not(.software-hero))::after {
   content: "";
   position: absolute;
   width: 450px;
@@ -23,7 +23,7 @@ body.cinema-inner { background: #fff !important; }
   box-shadow: 0 0 0 40px #c9dfff18, 0 0 0 80px #c9dfff10;
   z-index: -1;
 }
-.cinema-inner.nv-tailwind main > section:first-of-type h1 {
+.cinema-inner.nv-tailwind main > section:first-of-type:where(:not(.software-hero)) h1 {
   color: #102044 !important;
   -webkit-text-fill-color: #102044 !important;
   font-size: clamp(40px, 5vw, 72px) !important;
@@ -31,9 +31,9 @@ body.cinema-inner { background: #fff !important; }
   letter-spacing: -.055em !important;
   max-width: 950px;
 }
-.cinema-inner.nv-tailwind main > section:first-of-type :is(p, a, span) { color: #56647c !important; }
-.cinema-inner.nv-tailwind main > section:first-of-type p[class*="uppercase"] { color: #1556ed !important; }
-.cinema-inner.nv-tailwind main > section:first-of-type nav { color: #667894 !important; }
+.cinema-inner.nv-tailwind main > section:first-of-type:where(:not(.software-hero)) :is(p, a, span) { color: #56647c !important; }
+.cinema-inner.nv-tailwind main > section:first-of-type:where(:not(.software-hero)) p[class*="uppercase"] { color: #1556ed !important; }
+.cinema-inner.nv-tailwind main > section:first-of-type:where(:not(.software-hero)) nav { color: #667894 !important; }
 .cinema-inner.nv-tailwind main > section:not(:first-of-type) { background: #fff; }
 .cinema-inner.nv-tailwind main > section:nth-of-type(even) { background: #f8faff !important; }
 .cinema-inner.nv-tailwind main > section h2 { letter-spacing: -.04em !important; }
@@ -72,8 +72,8 @@ body.cinema-inner { background: #fff !important; }
   .cinema-inner .reveal-shot.is-visible { transform: none; }
 }
 @media (max-width: 767px) {
-  .cinema-inner.nv-tailwind main > section:first-of-type { padding-top: 110px !important; padding-bottom: 55px !important; }
-  .cinema-inner.nv-tailwind main > section:first-of-type h1 { font-size: clamp(36px, 8.8vw, 52px) !important; }
+  .cinema-inner.nv-tailwind main > section:first-of-type:where(:not(.software-hero)) { padding-top: 110px !important; padding-bottom: 55px !important; }
+  .cinema-inner.nv-tailwind main > section:first-of-type:where(:not(.software-hero)) h1 { font-size: clamp(36px, 8.8vw, 52px) !important; }
   .cinema-inner.nv-sector main > section.hero { padding-block: 45px 60px !important; }
   .cinema-inner.nv-sector main > section.hero h1 { font-size: clamp(36px, 9vw, 52px) !important; }
   .cinema-inner #grid { gap: 16px !important; }
