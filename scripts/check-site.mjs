@@ -144,6 +144,9 @@ assert.match(retired, /http-equiv="refresh"/, 'Retired URL should redirect to cu
 
 assert.match(home, /¿Hacen páginas web para constructoras y estudios de arquitectura\?/, 'Construction FAQ missing on homepage');
 assert.match(home, /Conocé nuestras páginas web para constructoras en Paraguay/, 'Construction case-study contextual link missing');
-assert.match(sitemap, /<loc>https:\/\/novatec\.com\.py\/<\/loc>\s*<lastmod>2026-12-07<\/lastmod>/, 'Homepage sitemap modification date not updated');
+assert.match(sitemap, /<loc>https:\/\/novatec\.com\.py\/<\/loc>\s*<lastmod>2026-12-14<\/lastmod>/, 'Homepage sitemap modification date not updated');
 
+assert.match(home, /¿Necesitás mostrar tus proyectos y recibir solicitudes de presupuesto\?/, 'A1 contextual commercial CTA missing');
+assert.match(home, /Explorá nuestras soluciones web para empresas/, 'A1 service link missing');
+assert.match(home, /<a href="software\.html">software empresarial a medida<\/a>/, 'Software FAQ contextual link missing');
 console.log('All NovaTec static checks passed.');
