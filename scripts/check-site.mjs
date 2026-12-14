@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { Script } from 'node:vm';
 
+const constructionPage = readFileSync('web-para-constructoras.html', 'utf8');
+assert.match(constructionPage, /class="skip-to-content" href="#contenido"/, 'Construction landing: skip link');
+assert.match(constructionPage, /<main id="contenido">/, 'Construction landing: skip link target');
+assert.match(constructionPage, /\.skip-to-content:focus\{top:12px\}/, 'Construction landing: visible focus target');
+
 const pages = [
   'index.html', 'contacto.html', 'portafolio.html', 'software.html',
   'web-para-constructoras.html', 'desarrollo-web-empresas.html'
