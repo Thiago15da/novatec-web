@@ -150,3 +150,15 @@ assert.match(home, /¿Necesitás mostrar tus proyectos y recibir solicitudes de 
 assert.match(home, /Explorá nuestras soluciones web para empresas/, 'A1 service link missing');
 assert.match(home, /<a href="software\.html">software empresarial a medida<\/a>/, 'Software FAQ contextual link missing');
 console.log('All NovaTec static checks passed.');
+
+
+// Sector landing: keyboard users must be able to bypass the navigation.
+const constructionPage = read('web-para-constructoras.html');
+assert.match(constructionPage, /class="nv-skip-link" href="#contenido"/, 'Construction landing skip link missing');
+assert.match(constructionPage, /<main id="contenido">/, 'Construction landing skip target missing');
+assert.match(constructionPage, /\.nv-skip-link:focus\{transform:translateY\(0\)\}/, 'Construction landing skip link focus visibility missing');
+assert.match(constructionPage, /name="twitter:title"/, 'Construction landing social title missing');
+assert.match(constructionPage, /name="twitter:description"/, 'Construction landing social description missing');
+assert.match(constructionPage, /name="twitter:image"/, 'Construction landing social image missing');
+assert.match(read('sitemap.xml'), /web-para-constructoras\.html<\/loc>\s*<lastmod>2026-12-21<\/lastmod>/, 'Construction landing sitemap date missing');
+assert.ok(!/GMI Uris Consulting/.test(read('CRECIMIENTO_NOVATEC.md')), 'Old GM Iuris brand name remains in growth plan');
