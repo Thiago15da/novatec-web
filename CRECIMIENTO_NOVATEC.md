@@ -36,7 +36,7 @@ Priorizar videos cortos con demostraciones reales y casos que se puedan verifica
 
 1. Cáceres Álvarez: cómo se presentan áreas de práctica y contacto.
 2. Power Gym: recorrido por su web y secciones.
-3. GMI Uris Consulting: recorrido del sitio y estructura corporativa.
+3. GM Iuris Consulting: recorrido del sitio y estructura corporativa.
 4. Vola: recorrido de funciones realmente disponibles.
 5. Ejemplo conceptual claramente identificado: cómo se organiza el portafolio de una constructora.
 6. Tres errores al presentar proyectos de construcción por WhatsApp.
